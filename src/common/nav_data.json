@@ -1,0 +1,538 @@
+{
+ "routes": [
+  {
+   "name": "乃爱",
+   "chapters": [
+    {
+     "label": "[CHAPTER 4-1]",
+     "page": 11588
+    },
+    {
+     "label": "[CHAPTER 4-2]",
+     "page": 12097
+    },
+    {
+     "label": "[CHAPTER 4-3]",
+     "page": 12579
+    },
+    {
+     "label": "[CHAPTER 5-1]",
+     "page": 13023
+    },
+    {
+     "label": "[CHAPTER 5-2]",
+     "page": 13711
+    },
+    {
+     "label": "[CHAPTER 5-3]",
+     "page": 14117
+    },
+    {
+     "label": "[CHAPTER 5-4]",
+     "page": 14985
+    },
+    {
+     "label": "[CHAPTER 6-1]",
+     "page": 15966
+    },
+    {
+     "label": "[CHAPTER 6-2]",
+     "page": 16330
+    },
+    {
+     "label": "[CHAPTER 6-3]",
+     "page": 17170
+    },
+    {
+     "label": "[CHAPTER 6-4]",
+     "page": 17813
+    },
+    {
+     "label": "[CHAPTER 6-5]",
+     "page": 18042
+    },
+    {
+     "label": "[CHAPTER 7-1]",
+     "page": 19122
+    },
+    {
+     "label": "[CHAPTER 7-2]",
+     "page": 19445
+    },
+    {
+     "label": "[epilogue]",
+     "page": 20380
+    },
+    {
+     "label": "[after story]",
+     "page": 20530
+    }
+   ],
+   "afterstory": 20380
+  },
+  {
+   "name": "天音",
+   "chapters": [
+    {
+     "label": "[CHAPTER 3-4]",
+     "page": 21178
+    },
+    {
+     "label": "[CHAPTER 4-1]",
+     "page": 21398
+    },
+    {
+     "label": "[CHAPTER 4-2]",
+     "page": 21936
+    },
+    {
+     "label": "[CHAPTER 4-3]",
+     "page": 22642
+    },
+    {
+     "label": "[CHAPTER 4-4]",
+     "page": 23467
+    },
+    {
+     "label": "[CHAPTER 5-1]",
+     "page": 24576
+    },
+    {
+     "label": "[CHAPTER 5-2]",
+     "page": 25006
+    },
+    {
+     "label": "[CHAPTER 5-3]",
+     "page": 26348
+    },
+    {
+     "label": "[CHAPTER 5-4]",
+     "page": 26550
+    },
+    {
+     "label": "[CHAPTER 6-1]",
+     "page": 27474
+    },
+    {
+     "label": "[CHAPTER 6-2]",
+     "page": 27895
+    },
+    {
+     "label": "[CHAPTER 6-3]",
+     "page": 28659
+    },
+    {
+     "label": "[CHAPTER 7-1]",
+     "page": 29481
+    },
+    {
+     "label": "[epilogue]",
+     "page": 29861
+    },
+    {
+     "label": "[after story]",
+     "page": 30744
+    }
+   ],
+   "afterstory": 30744
+  },
+  {
+   "name": "来海",
+   "chapters": [
+    {
+     "label": "[CHAPTER 4-1]",
+     "page": 31370
+    },
+    {
+     "label": "[CHAPTER 4-2]",
+     "page": 31723
+    },
+    {
+     "label": "[CHAPTER 4-3]",
+     "page": 32050
+    },
+    {
+     "label": "[CHAPTER 4-4]",
+     "page": 32536
+    },
+    {
+     "label": "[CHAPTER 4-5]",
+     "page": 32968
+    },
+    {
+     "label": "[CHAPTER 4-6]",
+     "page": 33144
+    },
+    {
+     "label": "[CHAPTER 5-1]",
+     "page": 33695
+    },
+    {
+     "label": "[CHAPTER 5-2]",
+     "page": 33986
+    },
+    {
+     "label": "[CHAPTER 5-3]",
+     "page": 34357
+    },
+    {
+     "label": "[CHAPTER 5-4]",
+     "page": 34797
+    },
+    {
+     "label": "[CHAPTER 6-1]",
+     "page": 35457
+    },
+    {
+     "label": "[CHAPTER 6-2]",
+     "page": 35573
+    },
+    {
+     "label": "[CHAPTER 6-3]",
+     "page": 35948
+    },
+    {
+     "label": "[CHAPTER 6-4]",
+     "page": 36159
+    },
+    {
+     "label": "[CHAPTER 7-1]",
+     "page": 36474
+    },
+    {
+     "label": "[CHAPTER 7-2]",
+     "page": 37936
+    },
+    {
+     "label": "[CHAPTER 7-3]",
+     "page": 38241
+    },
+    {
+     "label": "[CHAPTER 7-4]",
+     "page": 39392
+    },
+    {
+     "label": "[CHAPTER 8-1]",
+     "page": 40038
+    },
+    {
+     "label": "[CHAPTER 8-2]",
+     "page": 40783
+    },
+    {
+     "label": "[epilogue]",
+     "page": 41444
+    },
+    {
+     "label": "[after story]",
+     "page": 41538
+    }
+   ],
+   "afterstory": 41538
+  },
+  {
+   "name": "辉耶",
+   "chapters": [
+    {
+     "label": "[CHAPTER 4-1]",
+     "page": 42596
+    },
+    {
+     "label": "[CHAPTER 4-2]",
+     "page": 43057
+    },
+    {
+     "label": "[CHAPTER 4-3]",
+     "page": 43144
+    },
+    {
+     "label": "[CHAPTER 4-4]",
+     "page": 43522
+    },
+    {
+     "label": "[CHAPTER 4-6]",
+     "page": 43976
+    },
+    {
+     "label": "[CHAPTER 4-7]",
+     "page": 44231
+    },
+    {
+     "label": "[CHAPTER 4-9]",
+     "page": 44705
+    },
+    {
+     "label": "[CHAPTER 5-1]",
+     "page": 45077
+    },
+    {
+     "label": "[CHAPTER 5-4]",
+     "page": 45839
+    },
+    {
+     "label": "[CHAPTER 5-5]",
+     "page": 46089
+    },
+    {
+     "label": "[CHAPTER 5-6]",
+     "page": 46440
+    },
+    {
+     "label": "[CHAPTER 6-1]",
+     "page": 47083
+    },
+    {
+     "label": "[CHAPTER 6-3]",
+     "page": 47561
+    },
+    {
+     "label": "[CHAPTER 6-5]",
+     "page": 48351
+    },
+    {
+     "label": "[CHAPTER 6-6]",
+     "page": 49373
+    },
+    {
+     "label": "[CHAPTER 7-1]",
+     "page": 49637
+    },
+    {
+     "label": "[CHAPTER 7-2]",
+     "page": 49987
+    },
+    {
+     "label": "[CHAPTER 7-3]",
+     "page": 50573
+    },
+    {
+     "label": "[epilogue]",
+     "page": 50654
+    },
+    {
+     "label": "[after story]",
+     "page": 50756
+    }
+   ],
+   "afterstory": 50756
+  },
+  {
+   "name": "欧丽叶",
+   "chapters": [
+    {
+     "label": "[CHAPTER 4-1]",
+     "page": 51419
+    },
+    {
+     "label": "[CHAPTER 4-1]",
+     "page": 51650
+    },
+    {
+     "label": "[CHAPTER 4-2]",
+     "page": 51859
+    },
+    {
+     "label": "[CHAPTER 4-3]",
+     "page": 52260
+    },
+    {
+     "label": "[CHAPTER 4-3]",
+     "page": 52601
+    },
+    {
+     "label": "[CHAPTER 5-1]",
+     "page": 52679
+    },
+    {
+     "label": "[CHAPTER 5-3]",
+     "page": 52936
+    },
+    {
+     "label": "[CHAPTER 5-4]",
+     "page": 53399
+    },
+    {
+     "label": "[CHAPTER 6-1]",
+     "page": 53858
+    },
+    {
+     "label": "[CHAPTER 6-2]",
+     "page": 54221
+    },
+    {
+     "label": "[CHAPTER 6-2]",
+     "page": 54758
+    },
+    {
+     "label": "[CHAPTER 6-2]",
+     "page": 55442
+    },
+    {
+     "label": "[CHAPTER 7-1]",
+     "page": 55628
+    },
+    {
+     "label": "[CHAPTER 7-1]",
+     "page": 56255
+    },
+    {
+     "label": "[CHAPTER 7-2]",
+     "page": 56320
+    },
+    {
+     "label": "[CHAPTER 7-2]",
+     "page": 56424
+    },
+    {
+     "label": "[CHAPTER 7-2]",
+     "page": 57006
+    },
+    {
+     "label": "[epilogue]",
+     "page": 57076
+    },
+    {
+     "label": "[after story]",
+     "page": 57188
+    }
+   ],
+   "afterstory": 57188
+  },
+  {
+   "name": "风实花",
+   "chapters": [
+    {
+     "label": "[CHAPTER 4-1]",
+     "page": 57714
+    },
+    {
+     "label": "[CHAPTER 4-2]",
+     "page": 58494
+    },
+    {
+     "label": "[CHAPTER 4-3]",
+     "page": 58816
+    },
+    {
+     "label": "[CHAPTER 4-4]",
+     "page": 59271
+    },
+    {
+     "label": "[CHAPTER 5-1]",
+     "page": 60202
+    },
+    {
+     "label": "[CHAPTER 5-3]",
+     "page": 61195
+    },
+    {
+     "label": "[epilogue]",
+     "page": 61976
+    },
+    {
+     "label": "[after story]",
+     "page": 62053
+    }
+   ],
+   "afterstory": 62053
+  }
+ ],
+ "common": {
+  "files": [
+   "【共通】01",
+   "【共通】02",
+   "【共通】03",
+   "【共通】04",
+   "【共通】05",
+   "【共通】06",
+   "【共通】07",
+   "【共通】08",
+   "【共通】09",
+   "【共通】10",
+   "【共通】11",
+   "【共通】12",
+   "【共通】13",
+   "【共通】99（bad-h）"
+  ],
+  "chapters": [
+   {
+    "file": "【共通】01",
+    "title": "[CHAPTER 1-1]",
+    "page": 1,
+    "date": false
+   },
+   {
+    "file": "【共通】02",
+    "title": "[CHAPTER 1-2]",
+    "page": 811,
+    "date": false
+   },
+   {
+    "file": "【共通】03",
+    "title": "[CHAPTER 1-3]",
+    "page": 1667,
+    "date": false
+   },
+   {
+    "file": "【共通】04",
+    "title": "[CHAPTER 1-4]",
+    "page": 2567,
+    "date": false
+   },
+   {
+    "file": "【共通】05",
+    "title": "[CHAPTER 1-5]",
+    "page": 3262,
+    "date": false
+   },
+   {
+    "file": "【共通】06",
+    "title": "[CHAPTER 2-1]",
+    "page": 4152,
+    "date": false
+   },
+   {
+    "file": "【共通】07",
+    "title": "[CHAPTER 2-2]",
+    "page": 5118,
+    "date": false
+   },
+   {
+    "file": "【共通】08",
+    "title": "[CHAPTER 2-3]",
+    "page": 5523,
+    "date": false
+   },
+   {
+    "file": "【共通】09",
+    "title": "[CHAPTER 2-4]",
+    "page": 6178,
+    "date": false
+   },
+   {
+    "file": "【共通】10",
+    "title": "[CHAPTER 2-6]",
+    "page": 7116,
+    "date": false
+   },
+   {
+    "file": "【共通】11",
+    "title": "[CHAPTER 3-1]",
+    "page": 8183,
+    "date": false
+   },
+   {
+    "file": "【共通】12",
+    "title": "[CHAPTER 3-2]",
+    "page": 9114,
+    "date": false
+   },
+   {
+    "file": "【共通】13",
+    "title": "[CHAPTER 3-4]",
+    "page": 9784,
+    "date": false
+   }
+  ]
+ }
+}
