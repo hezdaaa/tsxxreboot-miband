@@ -1,249 +1,238 @@
-<template> 
-    <div class="page"> 
-    <img class="bcg" src="/common/bcgi/空_夕.jpg"></img> 
+<template>
+    <div class="page">
+    <img class="bcg" src="/common/bg/空_昼.jpg"></img>
 
         <scroll id="mainScroll" class="scroll" scroll-y="{{true}}">
-            <!-- 共通线（包含主线所有章节 + 选项） -->
             <div class="page1" if="{{page === 1}}">
-                <div class="content1">
-                    <text class="mid1">共通线</text>
-                </div>
-                <!-- 主线所有章节 -->
-                <div for="{{commonChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">共通线</text></div>
+                <div for="{{commonChapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid">◆</text>
-                <text class="mid2"></text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
+            <!-- 乃爱线 -->
             <div class="page1" if="{{page === 2}}">
-                <div class="content1">
-                    <text class="mid1">白雪 乃爱</text>
-                </div>
-                <div for="{{naiaiChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">乃爱</text></div>
+                <div for="{{route2Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid" @click="loadStart(19584)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(20380)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
+            <!-- 天音线 -->
             <div class="page1" if="{{page === 3}}">
-                <div class="content1">
-                    <text class="mid1">谷风 天音</text>
-                </div>
-                <div for="{{tianyinChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">天音</text></div>
+                <div for="{{route3Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid" @click="loadStart(29607)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(30744)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
+            <!-- 来海线 -->
             <div class="page1" if="{{page === 4}}">
-                <div class="content1">
-                    <text class="mid1">小云雀 来海</text>
-                </div>
-                <div for="{{laihaiChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">来海</text></div>
+                <div for="{{route4Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid" @click="loadStart(40353)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(41538)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
+            <!-- 辉耶线 -->
             <div class="page1" if="{{page === 5}}">
-                <div class="content1">
-                    <text class="mid1">星河 辉耶</text>
-                </div>
-                <div for="{{huiyeChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">辉耶</text></div>
+                <div for="{{route5Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid" @click="loadStart(49532)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(50756)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
+            <!-- 欧丽叶线 -->
             <div class="page1" if="{{page === 6}}">
-                <div class="content1">
-                    <text class="mid1">高楯 欧丽叶</text>
-                </div>
-                <div for="{{oliyeChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">欧丽叶</text></div>
+                <div for="{{route6Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid" @click="loadStart(55951)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(57188)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
+            <!-- 风实花线 -->
             <div class="page1" if="{{page === 7}}">
-                <div class="content1">
-                    <text class="mid1">百里 风实花</text>
-                </div>
-                <div for="{{fengshihuaChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">风实花</text></div>
+                <div for="{{route7Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid" @click="loadStart(60805)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(62053)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
-        </scroll>
-            <img class="bt" src="/common/bt.png"></img> 
-            <img class="hd" src="/common/hd.png"></img> 
+
+</scroll>
+            <img class="bt" src="/common/bt.png"></img>
+            <img class="hd" src="/common/hd.png"></img>
 
             <text class="title1">点击跳转至对应进度</text>
             <div class="header">
-                <text class="title">流程图</text> 
+                <text class="title">流程图</text>
             </div>
-        <img class="back-btn" src="/common/back.png" onclick="back"></img> 
-        <img class="last-btn" src="/common/back.png" onclick="last"></img> 
+        <img class="back-btn" src="/common/back.png" onclick="back"></img>
+        <img class="last-btn" src="/common/back.png" onclick="last"></img>
         <img class="enter-btn" src="/common/go.png" onclick="enter"></img>
 
-    </div> 
-</template> 
+        <!-- 页面切换遮罩（fx 风格横向布帘） -->
+        <div class="page-transition-mask" if="{{maskVisible}}" style="left: {{maskX}}px;">
+</div>
+    </div>
+</template>
 
-<script> 
+<script>
 import storage from '@system.storage'
-import router from '@system.router' 
+import { initMask, enterPage, goPage, goBack as navBack, resetNav } from '../../common/nav.js'
 
-export default { 
-    data:{ 
-        page:1,
-        // 共通线所有主线章节
-        commonChapters: [
-            { line: 1, label: 'CHAPTER1-1' },
-            { line: 728, label: 'CHAPTER1-2' },
-            { line: 1468, label: 'CHAPTER1-3' },
-            { line: 2251, label: 'CHAPTER1-4' },
-            { line: 2729, label: 'CHAPTER1-5' },
-            { line: 3487, label: 'CHAPTER2-1' },
-            { line: 4375, label: 'CHAPTER2-2' },
-            { line: 4779, label: 'CHAPTER2-3' },
-            { line: 5407, label: 'CHAPTER2-4' },
-            { line: 5651, label: 'CHAPTER2-5' },
-            { line: 6322, label: 'CHAPTER2-6' },
-            { line: 7305, label: 'CHAPTER3-1' },
-            { line: 8234, label: 'CHAPTER3-2' },
-            { line: 8589, label: 'CHAPTER3-3' },
-            { line: 8902, label: 'CHAPTER3-4' }
-        ],
-        // 白雪乃爱个人线章节
-        naiaiChapters: [
-            { line: 10705, label: 'CHAPTER4-1' },
-            { line: 11212, label: 'CHAPTER4-2' },
-            { line: 11693, label: 'CHAPTER4-3' },
-            { line: 12129, label: 'CHAPTER5-1' },
-            { line: 12799, label: 'CHAPTER5-2' },
-            { line: 13205, label: 'CHAPTER5-3' },
-            { line: 14065, label: 'CHAPTER5-4' },
-            { line: 15044, label: 'CHAPTER6-1' },
-            { line: 15404, label: 'CHAPTER6-2' },
-            { line: 16240, label: 'CHAPTER6-3' },
-            { line: 16880, label: 'CHAPTER6-4' },
-            { line: 17106, label: 'CHAPTER6-5' },
-            { line: 18181, label: 'CHAPTER7-1' },
-            { line: 18504, label: 'CHAPTER7-2' },
-            { line: 19434, label: 'CHAPTER8-1' }
-        ],
-        // 谷风天音个人线章节
-        tianyinChapters: [
-            { line: 20447, label: 'CHAPTER4-1' },
-            { line: 20985, label: 'CHAPTER4-2' },
-            { line: 21689, label: 'CHAPTER4-3' },
-            { line: 22479, label: 'CHAPTER4-4' },
-            { line: 23584, label: 'CHAPTER5-1' },
-            { line: 23950, label: 'CHAPTER5-2' },
-            { line: 25290, label: 'CHAPTER5-3' },
-            { line: 25492, label: 'CHAPTER5-4' },
-            { line: 26413, label: 'CHAPTER6-1' },
-            { line: 26834, label: 'CHAPTER6-2' },
-            { line: 27597, label: 'CHAPTER6-3' },
-            { line: 28346, label: 'CHAPTER7-1' },
-            { line: 28366, label: 'CHAPTER7-2' },
-            { line: 28727, label: 'CHAPTER7-3' }
-        ],
-        // 小云雀来海个人线章节
-        laihaiChapters: [
-            { line: 30231, label: 'CHAPTER4-1' },
-            { line: 30584, label: 'CHAPTER4-2' },
-            { line: 30911, label: 'CHAPTER4-3' },
-            { line: 31394, label: 'CHAPTER4-4' },
-            { line: 31826, label: 'CHAPTER4-5' },
-            { line: 31998, label: 'CHAPTER4-6' },
-            { line: 32549, label: 'CHAPTER5-1' },
-            { line: 32835, label: 'CHAPTER5-2' },
-            { line: 33206, label: 'CHAPTER5-3' },
-            { line: 33646, label: 'CHAPTER5-4' },
-            { line: 34306, label: 'CHAPTER6-1' },
-            { line: 34422, label: 'CHAPTER6-2' },
-            { line: 34797, label: 'CHAPTER6-3' },
-            { line: 35008, label: 'CHAPTER6-4' },
-            { line: 35323, label: 'CHAPTER7-1' },
-            { line: 36773, label: 'CHAPTER7-2' },
-            { line: 37078, label: 'CHAPTER7-3' },
-            { line: 38213, label: 'CHAPTER7-4' },
-            { line: 38859, label: 'CHAPTER8-1' },
-            { line: 39603, label: 'CHAPTER8-2' },
-            { line: 40263, label: 'CHAPTER8-3' }
-        ],
-        // 星河辉耶个人线章节
-        huiyeChapters: [
-            { line: 41411, label: 'CHAPTER4-1' },
-            { line: 41872, label: 'CHAPTER4-2' },
-            { line: 41959, label: 'CHAPTER4-3' },
-            { line: 42337, label: 'CHAPTER4-4' },
-            { line: 42472, label: 'CHAPTER4-5' },
-            { line: 42792, label: 'CHAPTER4-6' },
-            { line: 43047, label: 'CHAPTER4-7' },
-            { line: 43360, label: 'CHAPTER4-8' },
-            { line: 43506, label: 'CHAPTER4-9' },
-            { line: 43878, label: 'CHAPTER5-1' },
-            { line: 44191, label: 'CHAPTER5-2' },
-            { line: 44371, label: 'CHAPTER5-3' },
-            { line: 44637, label: 'CHAPTER5-4' },
-            { line: 44887, label: 'CHAPTER5-5' },
-            { line: 45238, label: 'CHAPTER5-6' },
-            { line: 45881, label: 'CHAPTER6-1' },
-            { line: 46055, label: 'CHAPTER6-2' },
-            { line: 46356, label: 'CHAPTER6-3' },
-            { line: 47008, label: 'CHAPTER6-4' },
-            { line: 47145, label: 'CHAPTER6-5' },
-            { line: 48160, label: 'CHAPTER6-6' },
-            { line: 48423, label: 'CHAPTER7-1' },
-            { line: 48764, label: 'CHAPTER7-2' },
-            { line: 49349, label: 'CHAPTER7-3' },
-            { line: 49430, label: 'CHAPTER8-1' }
-        ],
-        // 高楯欧丽叶个人线章节
-        oliyeChapters: [
-            { line: 50193, label: 'CHAPTER4-1' },    // 分支重复章节
-            { line: 50633, label: 'CHAPTER4-2' },
-            { line: 51034, label: 'CHAPTER4-3' },    // 分支重复章节
-            { line: 51453, label: 'CHAPTER5-1' },
-            { line: 51485, label: 'CHAPTER5-2' },
-            { line: 51711, label: 'CHAPTER5-3' },
-            { line: 51836, label: 'CHAPTER5-4' },   // 分支重复章节
-            { line: 52634, label: 'CHAPTER6-1' },
-            { line: 52997, label: 'CHAPTER6-2' },   // 分支重复章节
-            { line: 54402, label: 'CHAPTER7-1' },   // 分支重复章节
-            { line: 55083, label: 'CHAPTER7-2' },  // 分支重复章节
-            { line: 55839, label: 'CHAPTER7-3' }
-        ],
-        // 百里风实花个人线章节
-        fengshihuaChapters: [
-            { line: 56475, label: 'CHAPTER4-1' },
-            { line: 57247, label: 'CHAPTER4-2' },
-            { line: 57569, label: 'CHAPTER4-3' },
-            { line: 58023, label: 'CHAPTER4-4' },
-            { line: 58257, label: 'CHAPTER4-5' },
-            { line: 58685, label: 'CHAPTER4-6' },
-            { line: 58955, label: 'CHAPTER5-1' },
-            { line: 59121, label: 'CHAPTER5-2' },
-            { line: 59948, label: 'CHAPTER5-3' },
-            { line: 60728, label: 'CHAPTER5-3' }
-        ]
-    }, 
+export default {
+  "data": {
+    "maskVisible": false,
+    "maskX": 0,
+    "page": 1,
+    "commonChapters": [
+      {"line": 1, "label": "1-1"},
+      {"line": 811, "label": "1-2"},
+      {"line": 1667, "label": "1-3"},
+      {"line": 2567, "label": "1-4"},
+      {"line": 3262, "label": "1-5"},
+      {"line": 4152, "label": "2-1"},
+      {"line": 5118, "label": "2-2"},
+      {"line": 5523, "label": "2-3"},
+      {"line": 6178, "label": "2-4"},
+      {"line": 7116, "label": "2-6"},
+      {"line": 8183, "label": "3-1"},
+      {"line": 9114, "label": "3-2"},
+      {"line": 9784, "label": "3-4"}
+    ],
+    "route2Chapters": [
+      {"line": 11588, "label": "01　4-1"},
+      {"line": 12097, "label": "02　4-2"},
+      {"line": 12579, "label": "03　4-3"},
+      {"line": 13023, "label": "04　5-1"},
+      {"line": 13711, "label": "05　5-2"},
+      {"line": 14117, "label": "06　5-3"},
+      {"line": 14985, "label": "07　5-4"},
+      {"line": 15966, "label": "08　6-1"},
+      {"line": 16330, "label": "09　6-2"},
+      {"line": 17170, "label": "10　6-3"},
+      {"line": 17813, "label": "11　6-4"},
+      {"line": 18042, "label": "12　6-5"},
+      {"line": 19122, "label": "13　7-1"},
+      {"line": 19445, "label": "14　7-2"},
+      {"line": 20380, "label": "15　[epilogue]"},
+      {"line": 20530, "label": "16　[after story]"}
+    ],
+    "route3Chapters": [
+      {"line": 21178, "label": "01　3-4"},
+      {"line": 21398, "label": "02　4-1"},
+      {"line": 21936, "label": "03　4-2"},
+      {"line": 22642, "label": "04　4-3"},
+      {"line": 23467, "label": "05　4-4"},
+      {"line": 24576, "label": "06　5-1"},
+      {"line": 25006, "label": "07　5-2"},
+      {"line": 26348, "label": "08　5-3"},
+      {"line": 26550, "label": "09　5-4"},
+      {"line": 27474, "label": "10　6-1"},
+      {"line": 27895, "label": "11　6-2"},
+      {"line": 28659, "label": "12　6-3"},
+      {"line": 29481, "label": "13　7-1"},
+      {"line": 29861, "label": "14　[epilogue]"},
+      {"line": 30744, "label": "15　[after story]"}
+    ],
+    "route4Chapters": [
+      {"line": 31370, "label": "01　4-1"},
+      {"line": 31723, "label": "02　4-2"},
+      {"line": 32050, "label": "03　4-3"},
+      {"line": 32536, "label": "04　4-4"},
+      {"line": 32968, "label": "05　4-5"},
+      {"line": 33144, "label": "06　4-6"},
+      {"line": 33695, "label": "07　5-1"},
+      {"line": 33986, "label": "08　5-2"},
+      {"line": 34357, "label": "09　5-3"},
+      {"line": 34797, "label": "10　5-4"},
+      {"line": 35457, "label": "11　6-1"},
+      {"line": 35573, "label": "12　6-2"},
+      {"line": 35948, "label": "13　6-3"},
+      {"line": 36159, "label": "14　6-4"},
+      {"line": 36474, "label": "15　7-1"},
+      {"line": 37936, "label": "16　7-2"},
+      {"line": 38241, "label": "17　7-3"},
+      {"line": 39392, "label": "18　7-4"},
+      {"line": 40038, "label": "19　8-1"},
+      {"line": 40783, "label": "20　8-2"},
+      {"line": 41444, "label": "21　[epilogue]"},
+      {"line": 41538, "label": "22　[after story]"}
+    ],
+    "route5Chapters": [
+      {"line": 42596, "label": "01　4-1"},
+      {"line": 43057, "label": "02　4-2"},
+      {"line": 43144, "label": "03　4-3"},
+      {"line": 43522, "label": "04　4-4"},
+      {"line": 43976, "label": "05　4-6"},
+      {"line": 44231, "label": "06　4-7"},
+      {"line": 44705, "label": "07　4-9"},
+      {"line": 45077, "label": "08　5-1"},
+      {"line": 45839, "label": "09　5-4"},
+      {"line": 46089, "label": "10　5-5"},
+      {"line": 46440, "label": "11　5-6"},
+      {"line": 47083, "label": "12　6-1"},
+      {"line": 47561, "label": "13　6-3"},
+      {"line": 48351, "label": "14　6-5"},
+      {"line": 49373, "label": "15　6-6"},
+      {"line": 49637, "label": "16　7-1"},
+      {"line": 49987, "label": "17　7-2"},
+      {"line": 50573, "label": "18　7-3"},
+      {"line": 50654, "label": "19　[epilogue]"},
+      {"line": 50756, "label": "20　[after story]"}
+    ],
+    "route6Chapters": [
+      {"line": 51419, "label": "01　4-1"},
+      {"line": 51650, "label": "02　4-1"},
+      {"line": 51859, "label": "03　4-2"},
+      {"line": 52260, "label": "04　4-3"},
+      {"line": 52601, "label": "05　4-3"},
+      {"line": 52679, "label": "06　5-1"},
+      {"line": 52936, "label": "07　5-3"},
+      {"line": 53399, "label": "08　5-4"},
+      {"line": 53858, "label": "09　6-1"},
+      {"line": 54221, "label": "10　6-2"},
+      {"line": 54758, "label": "11　6-2"},
+      {"line": 55442, "label": "12　6-2"},
+      {"line": 55628, "label": "13　7-1"},
+      {"line": 56255, "label": "14　7-1"},
+      {"line": 56320, "label": "15　7-2"},
+      {"line": 56424, "label": "16　7-2"},
+      {"line": 57006, "label": "17　7-2"},
+      {"line": 57076, "label": "18　[epilogue]"},
+      {"line": 57188, "label": "19　[after story]"}
+    ],
+    "route7Chapters": [
+      {"line": 57714, "label": "01　4-1"},
+      {"line": 58494, "label": "02　4-2"},
+      {"line": 58816, "label": "03　4-3"},
+      {"line": 59271, "label": "04　4-4"},
+      {"line": 60202, "label": "05　5-1"},
+      {"line": 61195, "label": "06　5-3"},
+      {"line": 61976, "label": "07　[epilogue]"},
+      {"line": 62053, "label": "08　[after story]"}
+    ],
+  },
     async loadStart(a) {
     try {
         await new Promise((resolve, reject) => {
@@ -255,49 +244,69 @@ export default {
             });
         });
         console.log('进度设置成功');
-        router.push({ uri: 'pages/detail' });
+        goPage(this, 'pages/detail');
     } catch (error) {
         console.error('进度设置失败:', error);
-        // 可考虑提示用户或依然跳转（但此时进度可能未保存）
-        // router.push({ uri: 'pages/detail' }); // 不推荐
     }
     },
-    back(){ 
-        router.back({
-            uri:'pages/more',
-        }) 
-    }, 
-    last() { 
+    onInit() {
+        initMask(this);
+    },
+
+    onShow() {
+        enterPage(this);
+    },
+    onHide() {
+        resetNav(this);
+    },
+    back(){
+        navBack(this);
+    },
+    last() {
         if (this.page > 1) {
             this.page -= 1;
         } else {
-            this.page = 7;
+            this.page = 6;
         }
     },
-    enter() { 
-        if (this.page < 7) {
+    enter() {
+        if (this.page < 6) {
             this.page += 1;
         } else {
             this.page = 1;
         }
     },
-}; 
-</script> 
+};
+</script>
 
-<style> 
-.page { 
-    background-color: #bbbbbb; 
-    flex-direction: column; 
-    justify-content: flex-start; 
-    align-items: center; 
-} 
-.page1 { 
-    background-color: #ffffff00; 
-    flex-direction: column; 
-    justify-content: flex-start; 
-    align-items: center; 
+<style>
+.page {
+    background-color: #bbbbbb;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+}
+/* 页面切换遮罩（fx 风格横向布帘） */
+.page-transition-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 336px;
+    height: 480px;
+    background-color: #000000;
+    z-index: 3000;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.page1 {
+    background-color: #ffffff00;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
     padding:10px;
-} 
+}
 .bcg{
     position: absolute;
     width: 336px;
@@ -344,29 +353,29 @@ export default {
     margin: 20px;
 }
 .scroll{
-    background-color: #ffffff00; 
-    flex-direction: column; 
-    justify-content: flex-start; 
-    align-items: center; 
+    background-color: #ffffff00;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
     flex:1;
 }
-.title { 
+.title {
     font-size: 36px;
     color: #ebebeb;
     font-weight: bold;
-} 
-.title1 { 
+}
+.title1 {
     bottom: 5px;
     position: absolute;
     font-size: 22px;
     color: #757575;
     font-weight: bold;
-} 
-.back-btn { 
+}
+.back-btn {
     position:absolute;
     left:15px;
     top: 15px;
-} 
+}
 .last-btn {
     position: absolute;
     left: 15px;
