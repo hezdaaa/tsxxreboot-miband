@@ -1,5 +1,9 @@
 # 天使☆騒々 RE-BOOT! · 小米手环移植版
 
+> 📦 **下载与更新已迁移** → **[hezdaaa 的 gal 移植合集](https://github.com/hezdaaa/hezdaaa-gal-ports)** · [Releases](https://github.com/hezdaaa/hezdaaa-gal-ports/releases)
+>
+> 本仓库继续作为源码 / 转换脚本仓库；安装包请到合集 Releases 下载。
+
 > 将柚子社（Yuzusoft）2023 年作品《**天使☆騒々 RE-BOOT!**》（Tenshi Sousou Re-Boot）完整移植到**小米手环**（快应用，336×480 竖屏）的非官方粉丝项目。
 
 天使、神明与学园——柚子社 2023 年的异想天开新作，现在可以装进手腕里，随时随地体验。
