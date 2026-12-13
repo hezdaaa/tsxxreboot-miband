@@ -298,7 +298,9 @@ export default class GameEngine {
       choose2To: script.c2t || progressId,
       choose3To: script.c3t || progressId,
       choose4To: script.c4t || progressId,
-      choose5To: script.c5t || progressId // 第五个选项跳转目标
+      choose5To: script.c5t || progressId, // 第五个选项跳转目标
+      av: script.av || false  // ANOTHER VIEW 字幕条（原作 bar1/bar2），左上角文字标记
+    };
     };
   }
 
@@ -322,7 +324,8 @@ export default class GameEngine {
       choose2To: progressId || 0,
       choose3To: progressId || 0,
       choose4To: progressId || 0,
-      choose5To: progressId || 0
+      choose5To: progressId || 0,
+      av: false
     };
   }
 
