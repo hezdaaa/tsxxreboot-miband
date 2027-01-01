@@ -47,21 +47,36 @@
     <image class="sd-preload" src="{{nextSd}}" if="{{nextSd}}"></image>
     <image class="sd-preload" src="{{nextSd0}}" if="{{nextSd0}}"></image>
 
+    <!-- 全屏对话信息（phonechat）背景：必须放在对话框/文字层之前（DOM 顺序=层级），
+         否则铺满整屏会盖住下面的文字且挡住点击 → 无法前进。 -->
+    <image class="phone-bg" src="{{phoneBg}}" if="{{phoneBg}}"
+           onerror="onImageError('phonebg', phoneBg)"></image>
+
     <!-- 对话框（结局时隐藏）
          条件必须返回普通运算符比较：写成 "===" 时开头的冒号+等号会被模板解析成
          标签左尖括号，表达式跑飞后对话框/名字/文字会一起消失且刷不回来 -->
     <image class="board" src="board.png" onclick="nextPage" if="{{showBoard && !animHideBoard}}"></image>
 
     <!-- 角色名（结局时隐藏） -->
-    <text class="character" style=" color: {{viewed ? readColor : unreadColor}}; font-weight: {{boldText ? 'bold' : 'normal'}};" if="{{showBoard && !animHideBoard}}">{{displayCharacter}}</text>
+    <text class="character {{phoneOverlay ? 'phone-speaker' : ''}}" style=" color: {{phoneOverlay ? '#ffffff' : (viewed ? readColor : unreadColor)}}; font-weight: {{boldText ? 'bold' : 'normal'}};" if="{{showBoard && !animHideBoard}}">{{displayCharacter}}</text>
 
-    <!-- 文本内容（结局时隐藏） -->
-    <scroll id="Scroll" class="scroll2" onclick="nextPage" scroll-y="{{true}}" bounces="{{true}}" if="{{!isEnding}}">
+    <!-- 文本内容（结局时隐藏）
+         phone 模式：有手机聊天记录（phoneChats 数组，原作 phonechat 累积气泡）时逐条显示气泡；
+         否则按单条显示（说话人 + 文本，用普通文本样式、整屏高度）。 -->
+    <scroll id="Scroll" class="scroll2 {{phoneOverlay ? 'phone-scroll' : ''}}" onclick="nextPage" scroll-y="{{true}}" bounces="{{true}}" if="{{!isEnding && !(phoneOverlay && hasPhoneChats)}}">
       <text class="contect"
         style="color: {{viewed ? readColor : unreadColor}}; font-size: {{currentTextFontSize}}px; font-weight: {{boldText ? 'bold' : 'normal'}};"
         if="{{showText}}">
         {{displayText}}
       </text>
+    </scroll>
+    <!-- 手机聊天多气泡（原作 phonechat 累积列表）：左右气泡 + 图标 -->
+    <scroll id="PhoneChat" class="phone-chat" onclick="nextPage" scroll-y="{{true}}" bounces="{{true}}" if="{{phoneOverlay && hasPhoneChats}}">
+      <div class="chat-row {{item.right === 1 ? 'chat-right' : 'chat-left'}}" for="{{(index, item) in phoneChats}}">
+        <image class="chat-icon" src="/common/chat/{{item.iconImg}}.png" if="{{item.iconImg}}"></image>
+        <image class="chat-stamp" src="/common/chat/{{item.stampImg}}.png" if="{{item.stampImg}}"></image>
+        <text class="chat-text" if="{{item.text}}">{{item.text}}</text>
+      </div>
     </scroll>
     
     <!-- ANOTHER VIEW 标记：原作 bar1/bar2 字幕条的替代，作为页面内容与 SD/立绘/CG/背景同帧切换；
@@ -216,6 +231,12 @@ export default {
     nextSd0: "",
     cgimgF: "",
     avTag: false,  // ANOTHER VIEW 字幕条（原作 bar1/bar2），左上角文字标记
+    phoneOverlay: false,   // 全屏对话信息（phonechat）浮层
+    phoneSpeaker: "",
+    phoneText: "",
+    phoneBg: "",
+    phoneChats: [],
+    hasPhoneChats: false,
     nextCgImg: "",
     // 下一句资源预加载：绑定到 1px 透明图，只让图片进缓存，不参与显示
     // 表情差分实时拼装
@@ -362,6 +383,9 @@ export default {
         break;
       case 'face':
         if (this.faceimg === url) this.faceimg = '';
+        break;
+      case 'phonebg':
+        if (this.phoneBg === url) this.phoneBg = '';
         break;
       default: break;
     }
@@ -671,6 +695,11 @@ export default {
     if (this.sd0img !== (n.sd0 || '')) this.sd0img = n.sd0 || '';
     if (this.cgimgF !== (n.cgimg || '')) this.cgimgF = n.cgimg || '';
     this.avTag = !!n.av;
+    this.phoneOverlay = !!n.phone;
+    this.phoneSpeaker = n.phoneSpeaker || "";
+    this.phoneText = n.phoneText || "";
+    this.phoneBg = n.phoneBg || "";
+    this.setPhoneChats(n.phoneChats);
     if (n.sprite) {
       this.setSprite(n.sprite);
       this.lastCharacterRef = n.characterRef;
@@ -680,8 +709,8 @@ export default {
       this.lastCharacterZoom = 100;
       this.clearSprite();
     }
-    this.character = n.speaker;
-    this.contect = n.text;
+    this.character = n.phoneSpeaker || n.speaker;
+    this.contect = n.phoneText || n.text;
     if (n.fontSize !== undefined) this.updateFieldIfChanged('currentTextFontSize', n.fontSize);
     if (this.animationChoiceScript) {
       this.setChoiceData(this.animationChoiceScript, this.animationChoiceProgressId);
@@ -957,6 +986,11 @@ finishAnimation() {
     this.nextSd0 = '';
     this.nextCgImg = '';
     this.avTag = !!script.av;
+    this.phoneOverlay = !!script.phone;
+    this.phoneSpeaker = script.phoneSpeaker || "";
+    this.phoneText = script.phoneText || "";
+    this.phoneBg = script.phoneBg || "";
+    this.setPhoneChats(script.phoneChats);
     const newSd = script.sd || "";
     if (this.sdimg !== newSd) this.sdimg = newSd;
     const newSd0 = script.sd0 || "";
@@ -966,8 +1000,8 @@ finishAnimation() {
     // 直接应用立绘（实时拼装）
     this.applyCharacter(script.character || "", false, script.cs);
     this.updateImageIfNeeded('characterimg', this.characterimg, 'character');
-    this.character = script.speaker || "";
-    const parsed = this.parseTextFontSize(script.text || "", script.fs || 100);
+    this.character = script.phoneSpeaker || script.speaker || "";
+    const parsed = this.parseTextFontSize(script.phoneText || script.text || "", script.fs || 100);
     this.contect = parsed.text;
     this.updateFieldIfChanged('currentTextFontSize', parsed.fontSize);
     this.setChoiceData(script, progressId);
@@ -1086,6 +1120,25 @@ finishAnimation() {
   clearSprite() {
     if (this.characterimg) this.characterimg = '';
     if (this.faceimg) this.faceimg = '';
+  },
+  setPhoneChats(chats) {
+    const ICONS = ['ama', 'fum', 'kag', 'kur', 'noa', 'ori', 'rik'];
+    const list = Array.isArray(chats) ? chats.map((it) => {
+      const rawIcon = it && it.icon !== undefined ? (it.icon || '') : ((it && it[0]) || '');
+      const rawText = it && it.icon !== undefined ? (it.text || '') : ((it && it[2]) || '');
+      const rawStamp = it && it.icon !== undefined ? (it.stamp || '') : ((it && it[3]) || '');
+      const iconImg = ICONS.indexOf(rawIcon) >= 0 ? ('chaticon_' + rawIcon) : '';
+      return {
+        icon: rawIcon,
+        iconImg: iconImg,
+        right: (it && (it.right !== undefined ? it.right : it[1])) ? 1 : 0,
+        text: rawText,
+        stamp: rawStamp,
+        stampImg: rawStamp ? rawStamp.toLowerCase() : ''
+      };
+    }) : [];
+    this.phoneChats = list;
+    this.hasPhoneChats = list.length > 0;
   },
   // 把所有“该不该显示文字”的条件合成一次，避免各处各写一套漏掉一个
   syncTextVisibility() {
@@ -1504,8 +1557,8 @@ finishAnimation() {
       const backgroundScaleClass = this.getBackgroundScaleClass(100, script.blur);
       
       let newBackground = script.background || "";
-      const newCharacter = script.speaker || "";
-      const newContect = script.text || "";
+      const newCharacter = script.phoneSpeaker || script.speaker || "";
+      const newContect = script.phoneText || script.text || "";
       let newCg = script.cg || "";
       const newCharacterImg = script.character || "";
       let newSd = script.sd || "";
@@ -1552,6 +1605,11 @@ finishAnimation() {
         sd0: newSd0,
         cgimg: newCgImg,
         av: !!script.av,
+        phone: !!script.phone,
+        phoneSpeaker: script.phoneSpeaker || "",
+        phoneText: script.phoneText || "",
+        phoneBg: script.phoneBg || "",
+        phoneChats: script.phoneChats || [],
         sprite: nextSprite,
         characterRef: newCharacterImg,
         zoom: script.cs,
@@ -1573,6 +1631,11 @@ finishAnimation() {
             sd0: newSd0,
             cgimg: newCgImg,
             av: !!script.av,
+            phone: !!script.phone,
+            phoneSpeaker: script.phoneSpeaker || "",
+            phoneText: script.phoneText || "",
+            phoneBg: script.phoneBg || "",
+            phoneChats: script.phoneChats || [],
             sprite: nextSprite,
             characterRef: newCharacterImg,
             zoom: script.cs,
@@ -1590,6 +1653,11 @@ finishAnimation() {
           this.nextCgImg = '';
           this.applyCharacter(newCharacterImg, false, script.cs);
           this.avTag = !!script.av;
+          this.phoneOverlay = !!script.phone;
+          this.phoneSpeaker = script.phoneSpeaker || "";
+          this.phoneText = script.phoneText || "";
+          this.phoneBg = script.phoneBg || "";
+          this.setPhoneChats(script.phoneChats);
           this.updateImageIfNeeded('currentBackground', newBackground, 'background');
           this.updateFieldIfChanged('currentBackgroundScaleClass', backgroundScaleClass);
           this.updateImageIfNeeded('cgimg', newCg, 'cg');
@@ -1598,8 +1666,8 @@ finishAnimation() {
           if (this.sd0img !== newSd0) this.sd0img = newSd0;
           // 确保立绘已经应用
           this.updateImageIfNeeded('characterimg', this.characterimg, 'character');
-          this.character = newCharacter;
-          this.contect = actualContect;
+          this.character = script.phoneSpeaker || newCharacter;
+          this.contect = script.phoneText || actualContect;
           this.updateFieldIfChanged('currentTextFontSize', textFontSize);
           this.setChoiceData(script, progressId);
           this.updateFieldIfChanged('displayCharacter', this.character);
@@ -2117,6 +2185,23 @@ finishAnimation() {
    字号 17px 使 11 个西文字符 ≈ 96px，与“停止快进”4 个汉字（24px）等宽 */
 .avtag-shadow { position: absolute; left: 31px; top: 26px; font-size: 17px; color: rgba(0,0,0,0.2); }
 .avtag-text { position: absolute; left: 30px; top: 25px; font-size: 17px; color: #ffffff; }
+
+/* 全屏对话信息（phonechat）：phone-bg 作为独立 <image> 铺满居中（object-fit: cover），
+   不加独立 overlay 容器（新增 if/重叠层会触发快应用崩溃）；
+   文本复用现有 .character/.contect 层，背景 z-index 3（立绘之上、对话框之下）。 */
+.phone-bg { position: absolute; top: 0; left: 0; width: 336px; height: 480px; object-fit: cover; object-position: center; }
+.phone-speaker { position: absolute; top: 40px; left: 30px; right: 30px; font-size: 20px; color: #ffffff; }
+.phone-text { word-break: break-word; }
+/* phone 单条文本（无聊天记录页）：与普通文本同样式，整屏高度 */
+.phone-scroll { top: 30px; bottom: 0; left: 15px; right: 15px; }
+/* 手机聊天多气泡（原作 phonechat 累积气泡，整屏可滚动） */
+.phone-chat { position: absolute; top: 0; left: 0; width: 336px; height: 480px; flex-direction: column; padding: 60px 12px 12px 12px; }
+.chat-row { flex-direction: row; align-items: flex-start; margin-bottom: 8px; }
+.chat-left { justify-content: flex-start; }
+.chat-right { justify-content: flex-end; }
+.chat-icon { width: 32px; height: 32px; border-radius: 16px; margin-right: 6px; }
+.chat-stamp { width: 96px; height: 128px; margin-right: 6px; }
+.chat-text { font-size: 16px; line-height: 22px; color: #333333; background-color: #ffffff; padding: 6px 8px; border-radius: 8px; max-width: 230px; word-break: break-word; }
 .skip-btn2 { position: absolute; top:20px; right: 20px; z-index: 10; background-color:rgba(0,0,0,0.5); padding:5px 10px; border-radius:10px; }
 .skip-btn3 { position: absolute; top:20px; right: 20px; z-index: 10; background-color:rgba(0,0,0,0.5); padding:5px 10px; border-radius:10px; }
 .skip-btn4 { position: absolute; top:20px; right: 20px; z-index: 10; background-color:rgba(0,0,0,0.5); padding:5px 10px; border-radius:10px; }

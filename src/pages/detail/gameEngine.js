@@ -304,7 +304,13 @@ export default class GameEngine {
       choose3To: script.c3t || progressId,
       choose4To: script.c4t || progressId,
       choose5To: script.c5t || progressId, // 第五个选项跳转目标
-      av: script.av || false  // ANOTHER VIEW 字幕条（原作 bar1/bar2），左上角文字标记
+      av: script.av || false,  // ANOTHER VIEW 字幕条（原作 bar1/bar2），左上角文字标记
+      // 全屏对话信息（phonechat）：手机对话浮层（整屏覆盖）
+      phone: !!script.phone,
+      phoneSpeaker: script.phone ? (script.phone.s || "") : "",
+      phoneText: script.phone ? (script.phone.t || "") : "",
+      phoneBg: script.phone ? `/common/bg/${script.phone.bg}.jpg` : "",
+      phoneChats: script.phone && Array.isArray(script.phone.chats) ? script.phone.chats : [],
     };
   }
 
